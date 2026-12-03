@@ -1,0 +1,17 @@
+services:
+  raid4:
+    build: .
+    image: raid4-block-disk:latest
+    container_name: raid4-block-disk
+    ports:
+      - "8000:8000"
+    environment:
+      RAID4_DATA_DIR: /data
+      RAID4_STRIPE_SIZE: "4096"
+      RAID4_NUM_STRIPES: "64"
+    volumes:
+      - raid4-data:/data
+    restart: "no"
+
+volumes:
+  raid4-data:
